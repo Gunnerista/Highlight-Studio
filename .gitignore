@@ -1,0 +1,41 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*
+
+# Media and outputs: match footage and player material stay off GitHub
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+out/
+media/
+.hstudio_work/
+stats*.json
+*.clips.yaml
+
+# Model weights (downloaded on first use)
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/

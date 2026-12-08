@@ -1,0 +1,75 @@
+# Highlight-Studio project file. Paths are relative to this file.
+# Render with:  hstudio build examples/project.example.yaml --web
+output: out/Player_Highlights.mp4
+size: [1920, 1080]
+fps: 30
+keep_clip_audio: false          # true keeps the match sound under the music
+corner: "LEAGUE 2025"           # small label top right on every clip (optional)
+
+theme:                          # all optional
+  accent: "#13B5E0"
+  background: "#0E0F12"
+
+player:
+  name: Player Name
+  number: 9
+  position: Forward
+  club: Example FC
+  born: 2005
+  tagline: Left footed, attacks the space behind
+
+music:                          # optional; your own licensed track
+  file: media/music.mp3
+  volume: 0.8
+  fade_in: 1
+  fade_out: 2.5
+
+timeline:
+  - slide: title
+    duration: 4
+
+  # Tiles typed by hand ...
+  - slide: stats
+    title: Season numbers
+    duration: 4
+    stats:
+      - {label: Goals, value: 7}
+      - {label: Assists, value: 3}
+      - {label: Minutes, value: 1450}
+      - {label: Rating, value: "7.12"}
+    footnote: "Source: league data, 2025 season"
+
+  # ... or filled from `hstudio stats ... -o stats.json`
+  # - slide: stats
+  #   from_stats: stats.json
+  #   only: [Apps, Goals, Assists, xG]
+
+  - slide: text
+    title: What he brings
+    lines: [Runs in behind the back line, Presses from the front, Finishes with both feet]
+    duration: 4
+
+  - slide: card
+    title: League 2025
+    subtitle: Season clips
+    duration: 3
+
+  - clip: media/match1.mp4
+    start: 63.0
+    end: 71.0
+    tag: "vs Example United · Goal"
+    spotlight:                  # needs: pip install "highlight-studio[track]"
+      t: 64.2                   # seed time in the source video (seconds)
+      x: 0.58                   # where the player stands at that moment, 0..1 of width
+      y: 0.50                   # 0..1 of height
+      freeze: 0.8               # optional pause on the seed frame
+      only_before: 3.0          # optional: light only for the first 3 s of the clip
+
+  - clip: media/match2.mp4
+    start: 12.5
+    end: 18.0
+    tag: "vs Example City · Assist"
+
+  # Include a reviewed list from `hstudio scenes media/full_match.mp4`
+  # - clips: media/full_match.clips.yaml
+  #   corner: "CUP 2025"
